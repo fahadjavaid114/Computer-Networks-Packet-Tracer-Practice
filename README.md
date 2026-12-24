@@ -1,5 +1,7 @@
 # Computer Networks Packet Tracer Practice
 
+**Live demo:** [https://fahadjavaid114.github.io/Computer-Networks-Packet-Tracer-Practice/](https://fahadjavaid114.github.io/Computer-Networks-Packet-Tracer-Practice/)
+
 A Computer Networks course lab exercise built with Cisco Packet Tracer to explore Ethernet switching and redundant Layer 2 topology design.
 
 ## What is included
@@ -23,7 +25,14 @@ The layout demonstrates redundant physical paths between switches and provides a
 | Switch0 to Switch1; Switch2 to Switch3 | FastEthernet0/3 on both ends |
 | Switch0 to Switch3; Switch1 to Switch2 | FastEthernet0/4 on both ends |
 
-## Getting started
+## Local run setup
+
+Clone the repository (or download its ZIP and open the extracted folder):
+
+```sh
+git clone https://github.com/fahadjavaid114/Computer-Networks-Packet-Tracer-Practice.git
+cd Computer-Networks-Packet-Tracer-Practice
+```
 
 1. Install Cisco Packet Tracer 8.2.2 from Cisco's [official learning site](https://www.netacad.com/).
 2. Download this repository or its `.pkt` file.
