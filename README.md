@@ -44,3 +44,9 @@ The artifact is the original saved Packet Tracer file, renamed for clarity. A re
 Fahad Javaid
 
 Cisco Packet Tracer is a separate Cisco application and is not distributed with this repository.
+
+## Interactive browser topology
+
+[Explore the topology](https://fahadjavaid114.github.io/Computer-Networks-Packet-Tracer-Practice/) in a static browser viewer. Select a device or cable to see its exact documented interfaces, then explore graph-theoretic path redundancy with or without a single omitted physical link. This is not packet simulation, STP, or IP forwarding; the original Packet Tracer file is unchanged.
+
+The browser visualization is dependency-free. Serve the `web/` directory with a local static server (for example `python -m http.server --directory web 8000`). Run `node --test tests/topology.test.mjs` to verify the original file checksum, device/link map, all distinct PC-pair path counts and single-link-removal behavior.

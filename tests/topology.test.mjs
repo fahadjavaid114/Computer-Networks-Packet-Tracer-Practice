@@ -1,0 +1,7 @@
+import test from 'node:test';import assert from 'node:assert/strict';
+import {nodes,links,adjacent,paths} from '../web/topology.mjs';
+import {createHash} from 'node:crypto';import {readFileSync} from 'node:fs';
+test('exact original artifact checksum',()=>assert.equal(createHash('sha256').update(readFileSync(new URL('../topologies/full-mesh-switching.pkt',import.meta.url))).digest('hex'),'019fabb4df04d97d1e3972ff303702f9d4645b059529a7bc29454b5d2ec04588'));
+test('9 devices, 10 exact documented port connections',()=>{assert.equal(nodes.length,9);assert.equal(links.length,10);assert.deepEqual(links.slice(4).map(l=>[l.a,l.b,l.portA,l.portB]),[[0,2,2],[1,3,2],[0,1,3],[2,3,3],[0,3,4],[1,2,4]].map(([a,b,p])=>['Switch'+a,'Switch'+b,'FastEthernet0/'+p,'FastEthernet0/'+p]));for(let i=0;i<4;i++)assert.deepEqual(links[i],{a:'PC'+i,b:'Switch'+i,portA:'FastEthernet0',portB:'FastEthernet0/1',cable:'Straight-through'});assert.equal(adjacent('Power distribution').length,0);for(let i=0;i<4;i++)assert.equal(adjacent('Switch'+i).length,4)});
+test('all distinct PC pairs have five simple graph paths and survive any one mesh link removal',()=>{for(let a=0;a<4;a++)for(let b=0;b<4;b++){if(a===b)continue;assert.equal(paths('PC'+a,'PC'+b).length,5);for(let i=4;i<10;i++)assert.ok(paths('PC'+a,'PC'+b,i).length>0)}});
+test('removing endpoint access link disconnects endpoint only',()=>{for(let i=0;i<4;i++){assert.equal(paths('PC'+i,'PC'+((i+1)%4),i).length,0);assert.equal(paths('PC'+((i+1)%4),'PC'+((i+2)%4),i).length,5)}});
